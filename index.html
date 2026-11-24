@@ -333,7 +333,7 @@
     <div>
         👤 <strong id="currentUser"></strong>
         <span id="roleBadge" style="background:#f39c12; color:#fff; padding:2px 5px; border-radius:3px; font-size:10px; margin-left:5px; display:none;">ADMIN</span>
-        <span id="appVersionBadge" style="color:#95a5a6; font-size:11px; margin-left:6px;">v6.3</span>
+        <span id="appVersionBadge" style="color:#95a5a6; font-size:11px; margin-left:6px;">v6.4</span>
         <button class="btn-logout" onclick="logout()">Изход</button>
     </div>
     <div id="clock">--:--</div>
@@ -977,7 +977,7 @@
     </section>
 </main>
 <script>
-    const APP_VERSION = "6.3";
+    const APP_VERSION = "6.4";
     const API_URL = "https://script.google.com/macros/s/AKfycbz5sjJj2TCIDsnYyB2kzy2WltwLE1eAL5jKAG62EB4GKYRRpTjlQd3vSvYWIGcG6EDa/exec";
 
     // --- ДИНАМИЧНИ ФИРМЕНИ НАСТРОЙКИ (ЗАРЕЖДАТ СЕ ОТ ЛИСТ 'Фирмени_Настройки' СЛЕД ВХОД) ---
@@ -989,6 +989,7 @@
     let vipRoomKeyword = "";
     let vipRoomId = "ROOM-6";
     let vipRoomIcon = "👔👑";
+    let officeRoomsAddress = "";
 
     function applyCompanyConfigFromSheet(rawConfig) {
         if (!rawConfig || !Array.isArray(rawConfig) || rawConfig.length === 0) return;
@@ -999,6 +1000,7 @@
         const newCompanies = {};
         const newSuffixes = [];
         let firstCompKey = "";
+        let explicitRoomsAddr = "";
 
         const presetSelect = document.getElementById('taskPresetSelector');
         const prevPresetVal = presetSelect ? presetSelect.value : "";
@@ -1037,6 +1039,8 @@
                     vipRoomKeyword = val1.toLowerCase();
                     if (val2) vipRoomId = val2.toUpperCase();
                     if (val3) vipRoomIcon = val3;
+                } else if (key === "OFFICE_ROOMS_ADDRESS" && val1) {
+                    explicitRoomsAddr = val1;
                 } else if (key === "BRAND_LOGO" && val1) {
                     const logoImg = document.getElementById('tvBrandLogoImg');
                     const logoWrap = document.getElementById('tvBrandLogoWrap');
@@ -1064,6 +1068,14 @@
         if (Object.keys(newCompanies).length > 0) {
             companiesInfo = newCompanies;
             defaultCompanyCode = firstCompKey;
+        }
+        if (explicitRoomsAddr) {
+            officeRoomsAddress = explicitRoomsAddr;
+        } else {
+            const bldg2Comp = Object.values(newCompanies).find(c => c.address && /сгр\.?\s*2\b/i.test(c.address));
+            if (bldg2Comp && bldg2Comp.address) {
+                officeRoomsAddress = bldg2Comp.address;
+            }
         }
         if (newSuffixes.length > 0) {
             companySuffixMap = newSuffixes;
@@ -5761,29 +5773,63 @@
             .replace(/\r?\n/g, '\\n');
     }
 
+    function buildCalendarLocationForRoom(roomName) {
+        const cleanRoom = String(roomName || '').trim();
+        if (officeRoomsAddress && cleanRoom) {
+            return `${officeRoomsAddress} — ${cleanRoom}`;
+        }
+        return cleanRoom || officeRoomsAddress || '';
+    }
+
+    function buildCalendarDescriptionBlock(opts) {
+        const roomLabel = opts.roomLocation
+            ? `${opts.roomName} (${opts.roomLocation})`
+            : String(opts.roomName || '');
+        const lines = [
+            '✅ Потвърдена резервация на офис зала:',
+            `• Зала: ${roomLabel}`,
+            `• Дата и час: ${opts.datesText} г., ${opts.startTime} – ${opts.endTime} ч.`
+        ];
+        if (officeRoomsAddress) {
+            lines.push(`• Адрес: ${officeRoomsAddress}`);
+        }
+        if (opts.notes) {
+            lines.push(`• Изисквания / Бележки: ${opts.notes}`);
+        }
+        if (opts.bookingCode) {
+            lines.push(`• Код в системата: ${opts.bookingCode}`);
+        }
+        lines.push('------------------------------');
+        return lines.join('\n');
+    }
+
     function downloadCurrentCalendarICS() {
         if (!activeCalendarExportPayload) return;
         const p = activeCalendarExportPayload;
         const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-        const fullLocation = p.roomLocation ? `${p.roomName} (${p.roomLocation})` : p.roomName;
-        let descParts = [`Резервирана зала: ${p.roomName}`];
-        if (p.roomLocation) descParts.push(`Местоположение: ${p.roomLocation}`);
-        if (p.notes) descParts.push(`Изисквания / Бележки: ${p.notes}`);
-        descParts.push(`Код на резервация: ${p.idsText}`);
-        const descText = descParts.join('\n');
+        const fullLocation = buildCalendarLocationForRoom(p.roomName);
+        const datesArr = (p.datesList && p.datesList.length > 0) ? p.datesList : [normalizeDateToBG(getISODate(0))];
 
         let icsLines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//OfficeRooms//Enterprise v6.3//BG',
+            'PRODID:-//OfficeRooms//Enterprise v6.4//BG',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH'
         ];
 
-        const datesArr = (p.datesList && p.datesList.length > 0) ? p.datesList : [normalizeDateToBG(getISODate(0))];
         datesArr.forEach((dBG, idx) => {
             const dtStartUTC = bgDateTimeToUTCString(dBG, p.startTime);
             const dtEndUTC = bgDateTimeToUTCString(dBG, p.endTime);
+            const descText = buildCalendarDescriptionBlock({
+                roomName: p.roomName,
+                roomLocation: p.roomLocation || '',
+                datesText: dBG,
+                startTime: p.startTime,
+                endTime: p.endTime,
+                bookingCode: p.idsText,
+                notes: p.notes || ''
+            });
             const uid = `${String(p.idsText).replace(/[^a-zA-Z0-9_-]/g, '')}-${idx + 1}@officerooms.local`;
             icsLines.push(
                 'BEGIN:VEVENT',
@@ -5834,16 +5880,22 @@
         const datesArr = (p.datesList && p.datesList.length > 0) ? p.datesList : [normalizeDateToBG(getISODate(0))];
         const dtStartUTC = bgDateTimeToUTCString(datesArr[0], p.startTime);
         const dtEndUTC = bgDateTimeToUTCString(datesArr[0], p.endTime);
-        const fullLocation = p.roomLocation ? `${p.roomName} (${p.roomLocation})` : p.roomName;
-
-        let detailsArr = [`Зала: ${p.roomName}`, `Код на резервация: ${p.idsText}`];
-        if (p.notes) detailsArr.push(`Бележки: ${p.notes}`);
+        const fullLocation = buildCalendarLocationForRoom(p.roomName);
+        const descText = buildCalendarDescriptionBlock({
+            roomName: p.roomName,
+            roomLocation: p.roomLocation || '',
+            datesText: datesArr.join(', '),
+            startTime: p.startTime,
+            endTime: p.endTime,
+            bookingCode: p.idsText,
+            notes: p.notes || ''
+        }) + '\n\n';
 
         let gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
             '&text=' + encodeURIComponent(p.topic || 'Работна среща') +
             '&dates=' + encodeURIComponent(`${dtStartUTC}/${dtEndUTC}`) +
             '&location=' + encodeURIComponent(fullLocation) +
-            '&details=' + encodeURIComponent(detailsArr.join('\n'));
+            '&details=' + encodeURIComponent(descText);
 
         if (datesArr.length > 1) {
             gcalUrl += '&recur=' + encodeURIComponent(`RRULE:FREQ=WEEKLY;COUNT=${datesArr.length}`);
@@ -6128,21 +6180,60 @@
             }
 
             const savedIds = res.savedIds || [];
-            const fullRoomLocationLabel = roomObj.location ? `${roomObj.name} — ${roomObj.location}` : roomObj.name;
+            const bookingCodeStr = savedIds.join(', ');
+            const calLocationText = buildCalendarLocationForRoom(roomObj.name);
+            const calDescriptionText = buildCalendarDescriptionBlock({
+                roomName: roomObj.name,
+                roomLocation: roomObj.location || '',
+                datesText: dateBG,
+                startTime: tStart,
+                endTime: tEnd,
+                bookingCode: bookingCodeStr,
+                notes: combinedNotes
+            });
+
             const postMsgPayload = {
                 type: 'OFFICE_ROOM_BOOKED',
                 roomId: roomObj.id,
                 roomName: roomObj.name,
                 roomLocation: roomObj.location || '',
-                calendarLocationText: roomObj.name,
-                fullLocationLabel: fullRoomLocationLabel,
+                officeAddress: officeRoomsAddress || '',
+                calendarLocationText: calLocationText,
+                calendarDescriptionText: calDescriptionText,
                 bookingId: savedIds[0] || '',
                 dateISO: dVal,
                 dateBG: dateBG,
                 startTime: tStart,
                 endTime: tEnd,
-                topic: finalTopic
+                topic: finalTopic,
+                notes: combinedNotes
             };
+
+            const formWrap = document.getElementById('pluginMainFormWrap');
+            const succWrap = document.getElementById('pluginSuccessWrap');
+            if (formWrap) formWrap.style.display = 'none';
+            if (succWrap) {
+                succWrap.dataset.bookingPayload = JSON.stringify(postMsgPayload);
+                const rIcon = getRoomIcon(roomObj);
+                const hasOpenerPopup = Boolean((window.opener && !window.opener.closed) || window.name === 'OfficeRoomPluginPopup');
+                const subActionHtml = hasOpenerPopup
+                    ? `<div style="font-size:11.5px; color:#117864; margin-top:8px;">📍 Локацията и бележката се вписват автоматично в Google Calendar...</div>
+                       <button type="button" class="btn-sec" style="margin-top:12px; background:#27ae60; padding:8px 16px;" onclick="window.close()">Върни се към събитието</button>`
+                    : `<div style="font-size:11.5px; color:#117864; margin-top:8px;">✓ Резервацията е записана успешно в системата (Код: ${bookingCodeStr}).</div>`;
+
+                succWrap.innerHTML = `
+                    <div style="font-size:16px; font-weight:bold; color:#1e8449; margin-bottom:6px;">✅ Залата е резервирана!</div>
+                    <div style="font-size:13.5px; margin-bottom:4px;"><strong>${rIcon} ${roomObj.name}</strong></div>
+                    <div style="font-size:12.5px; color:#2c3e50;">📅 ${dateBG} г. | 🕒 ${tStart} – ${tEnd} ч.</div>
+                    ${officeRoomsAddress ? `<div style="font-size:11.5px; color:#5d6d7e; margin-top:3px;">📍 ${officeRoomsAddress}</div>` : ''}
+                    ${subActionHtml}
+                `;
+                succWrap.style.display = 'block';
+            }
+
+            try {
+                window.dispatchEvent(new CustomEvent('officeRoomBookedEvent', { detail: postMsgPayload }));
+            } catch (e) {}
 
             try {
                 if (window.opener && !window.opener.closed) {
@@ -6155,29 +6246,17 @@
 
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(roomObj.name).catch(() => {});
+                    navigator.clipboard.writeText(calLocationText).catch(() => {});
                 }
             } catch (e) {}
 
-            const formWrap = document.getElementById('pluginMainFormWrap');
-            const succWrap = document.getElementById('pluginSuccessWrap');
-            if (formWrap) formWrap.style.display = 'none';
-            if (succWrap) {
-                const rIcon = getRoomIcon(roomObj);
-                succWrap.innerHTML = `
-                    <div style="font-size:16px; font-weight:bold; color:#1e8449; margin-bottom:6px;">✅ Залата е резервирана!</div>
-                    <div style="font-size:13.5px; margin-bottom:4px;"><strong>${rIcon} ${roomObj.name}</strong></div>
-                    <div style="font-size:12.5px; color:#2c3e50;">📅 ${dateBG} г. | 🕒 ${tStart} – ${tEnd} ч.</div>
-                    <div style="font-size:11.5px; color:#117864; margin-top:8px;">📍 Локацията е подадена автоматично към Google Calendar...</div>
-                    <button type="button" class="btn-sec" style="margin-top:12px; background:#27ae60; padding:8px 16px;" onclick="window.close()">Затвори прозореца</button>
-                `;
-                succWrap.style.display = 'block';
-            }
-
-            if (window.opener && !window.opener.closed) {
+            if ((window.opener && !window.opener.closed) || window.name === 'OfficeRoomPluginPopup') {
                 setTimeout(() => {
+                    try {
+                        if (window.opener && !window.opener.closed) window.opener.focus();
+                    } catch (e) {}
                     try { window.close(); } catch (e) {}
-                }, 1100);
+                }, 700);
             }
         } catch (err) {
             hideLoader();
