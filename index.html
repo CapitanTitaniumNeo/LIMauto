@@ -1,3 +1,105 @@
+
+Gemini
+Нов чат
+Библиотека
+По график
+Персонализиране
+Видеоклипове
+Нов бележник
+Заповеди и Пътни
+DwgForViwe
+DwgLens
+Всички бележници
+Анализ на фактури за електричество
+Подновяване на Автомобилни Застраховки
+Здравейте, желая да си направя списък на работното натоварване по групи. Ще се опитам да опиша вскич
+Синхронизация на сървъри
+Обработка на фактури
+Преглед на уведомление за ОВОС
+Оптимизация на служебен компютър
+Откриване на индивидуални партиди за вода
+Смеси от ксилитол и сол
+Анализ на документи
+Резюме на документ за проект
+Родителски проблем с класен ръководител
+Сортиране на дати в Google Sheets
+Анекс за Фаза 3 - ЕРМ
+Водопадът Дюден Лара
+Office Building Project Assistance
+Настройка на контактите
+CAD настройки версия 1.0.26
+Макрос против заключване
+Календар хоум офис 2026
+Одит декларации ЗДДФЛ
+Поздрав за Никулден
+Заявление за становище за логистика
+Оптимизация на компютър чрез CMD
+Копиране на указания за имейли
+
+Активност
+София, България
+От IP адреса ви
+Разговор с Gemini
+Тази софтуерна система, която работи супер. Това, което искам да надградя, е в тези две менюта в административния панел се виждат съответно пътните листа и командировъчните заповеди. Молбата ми е да мога да се селектира, да се избират по месеци, падащи менюта, ако трябва, да може да има съответно, нали, да си се изписва така важни неща, почти повече информация в самите заповеди. Така че горе-долу това ми е молбата, да ги направиме така че да, в смисъл да могат да се избират по месеци, да се да се сортират, нали, да се сортират тука по съответно по избор кое от началото, кое от края. Ей такива неща, удобства някакви, с които да мога примерно да тегля конкретни от конкретни да си избирам периоди, в които искам да тегля пътните листа или командировъчните заповеди и да излизат, защото след това базата стана голяма и сега трябва да се рови и да се кликва едно по едно. Това отнема някакво време.
+
+Готов е обновеният файл index.html (версия v6.5) с надградения панел за Архив Пътни листове и Архив Заповеди.
+
+Your HTML file is ready
+
+Икона на HTML
+index
+ HTML 
+Ето какво е добавено в двете архивни менюта, за да не се налага ровене и кликане ред по ред:
+
+1. Избор по месеци и произволни периоди
+
+Падащо меню „Избор по месец“: Автоматично събира наличните месеци от базата (напр. Декември 2026 (42 бр.), Ноември 2026 (68 бр.)) и с един клик показва само документите за съответния месец.
+
+Полета „От дата“ и „До дата“: Позволяват да извадиш точен период (напр. от 1-во до 15-о число или цяло тримесечие).
+
+Допълнителни филтри:
+
+При Пътни листове можеш да филтрираш по Автомобил и по Водач.
+
+При Заповеди можеш да филтрираш по Фирма / Серия (LIM, KLP, LBG) и по Служител.
+
+Търсачка + бутон „✖ Изчисти“: Търси едновременно по номер, име, дестинация, маршрут и задача.
+
+2. Сортиране по избор (от началото към края или обратно)
+
+Има падащо меню „Сортиране“ с готови опции: по дата (най-новите първо или от началото към края), по № / ID документ (възходящо или низходящо), по служител/водач (А ➔ Я) и по километри / дневни пари.
+
+Заглавията на колоните в таблиците също са кликаеми (▲ / ▼) за бързо обръщане на реда. Печатът (🖨️ ПРИНТИРАЙ ИЗБРАНИТЕ) запазва точно реда, в който си ги подредил на екрана.
+
+3. Бързо маркиране и жива обобщена лента
+
+Добавени са бутони „☑️ Маркирай всички показани“ и „⬜ Размаркирай“. Така с три клика избираш месец ➔ маркираш всички ➔ принтираш целия пакет за месеца.
+
+Над таблицата стои информационна лента, която в реално време смята:
+
+За Пътни листове: показани бройки, общо километри и колко документа/километра са отметнати за печат.
+
+За Заповеди: показани бройки, общо дневни в EUR и колко заповеди/EUR са отметнати за печат.
+
+4. Повече видима информация в самите редове (без да се режат колоните вдясно)
+
+В Архив Заповеди вече се виждат пълното име на служителя, часовете на тръгване и връщане (🕒 08:00 – 17:00 ч.), кратък преглед на задачата под дестинацията, а колоните Дневни и бутоните ✏️ / 🗑️ стоят видими без хоризонтално скролиране.
+
+В Архив Пътни листове под ID-то се вижда дали листът е локален (🟢 Локално) или по заповед (📝 № LIM-205), пълното име на водача, съкратеният маршрут с целта, началният ➔ крайният километраж и разходът на гориво.
+
+Не е нужна никаква промяна по Code.gs или Google Таблицата — само подменяш index.html с новия файл.
+
+Plaintext
+Обновяване:index.html v6.5|Модул:Архив Пътни листове и Архив Заповеди|Филтри:Месец(авто бройки)|От-До дата|Автомобил(пътни)|Серия LIM/KLP/LBG(заповеди)|Служител/Водач|Търсачка+Изчисти|Сортиране:Дата(↑/↓)|№/ID(↑/↓)|Служител(А-Я)|КМ/Дневни(↓)+кликаеми колони|Селекция:Маркирай всички показани/Размаркирай+жив брояч(бр.,КМ,EUR)|Видимост:Пълно име,часове,задача,връзка със заповед,нач-краен КМ,гориво|Backend:Без промяна в Code.gs
+
+
+
+
+
+
+Разговорите ви с Residentialpark-lozen не се използват за подобряване на моделите ни. Gemini е AI и може да допуска грешки, включително и за хора. Вашата поверителност и GeminiОтваря се в нов прозорец
+
+Upgrading version and styles for archive interface
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -236,6 +338,18 @@
         .trip-date-notice-box.has-duplicate { background: #fef9e7; border-color: #f9e79f; border-left: 5px solid #f39c12; color: #7d6608; }
         .trip-last-date-hint { font-size: 11.5px; color: #5d6d7e; margin-top: 4px; font-weight: 600; }
 
+
+        /* СТИЛОВЕ ЗА НАДГРАДЕН АРХИВ (ФИЛТРИ ПО МЕСЕЦ/ПЕРИОД, СОРТИРАНЕ И ОБОБЩЕНИЕ) */
+        .archive-filter-bar { background: #f8f9fa; border: 1px solid #dce4ec; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+        .archive-summary-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #ebf5fb; border: 1px solid #a9cce3; border-left: 4px solid var(--primary); border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; font-size: 12.5px; color: #1b4f72; }
+        .archive-stat-pill { background: #ffffff; border: 1px solid #aed6f1; padding: 3px 9px; border-radius: 12px; font-weight: bold; font-size: 12px; color: var(--primary-dark); display: inline-flex; align-items: center; gap: 4px; }
+        .archive-stat-pill.selected-pill { background: #eafaf1; border-color: #82e0aa; color: #1e8449; }
+        .archive-cell-wrap { max-width: 260px; white-space: normal; word-break: break-word; line-height: 1.3; font-size: 12px; }
+        .archive-subtext { font-size: 11px; color: #7f8c8d; margin-top: 2px; line-height: 1.25; }
+        .archive-badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 10.5px; font-weight: bold; background: #edf2f7; color: #2c3e50; }
+        .archive-badge.order-link { background: #ebf5fb; color: #1f618d; border: 1px solid #aed6f1; }
+        .archive-badge.local-trip { background: #eafaf1; color: #1e8449; border: 1px solid #a9dfbf; }
+
         @media print {
             @page { size: A4 portrait; margin: 10mm; }
             body { background: #fff; margin: 0; padding: 0; }
@@ -333,7 +447,7 @@
     <div>
         👤 <strong id="currentUser"></strong>
         <span id="roleBadge" style="background:#f39c12; color:#fff; padding:2px 5px; border-radius:3px; font-size:10px; margin-left:5px; display:none;">ADMIN</span>
-        <span id="appVersionBadge" style="color:#95a5a6; font-size:11px; margin-left:6px;">v6.4</span>
+        <span id="appVersionBadge" style="color:#95a5a6; font-size:11px; margin-left:6px;">v6.5</span>
         <button class="btn-logout" onclick="logout()">Изход</button>
     </div>
     <div id="clock">--:--</div>
@@ -605,30 +719,106 @@
                 <button class="archive-btn" id="btnArchOrder" onclick="switchArchiveView('order')">📝 АРХИВ ЗАПОВЕДИ</button>
             </div>
 
-            <div style="display:flex; gap:10px; margin-bottom:15px;">
-                <button class="btn-sec" onclick="refreshCurrentArchiveView()">🔄 Опресни Архива</button>
-                <button class="btn-main" style="margin:0; height:32px; font-size:12px; padding:0 15px; width:auto;" onclick="printSelectedArchive()">🖨️ ПРИНТИРАЙ ИЗБРАНИТЕ</button>
+            <!-- ПАНЕЛ ЗА ФИЛТРИРАНЕ ПО МЕСЕЦ, ПЕРИОД, СЛУЖИТЕЛ/АВТОМОБИЛ И СОРТИРАНЕ -->
+            <div class="archive-filter-bar">
+                <div class="row" style="gap:10px; margin-bottom:10px;">
+                    <div class="form-group" style="margin-bottom:0; flex:1.2; min-width:165px;">
+                        <label style="font-size:11px; color:#5d6d7e; margin-bottom:3px;">📅 Избор по месец</label>
+                        <select id="archiveFilterMonth" style="height:38px; font-size:13px; padding:4px 8px;" onchange="onArchiveMonthChange()">
+                            <option value="ALL">-- Всички месеци --</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0; flex:1; min-width:135px;">
+                        <label style="font-size:11px; color:#5d6d7e; margin-bottom:3px;">📆 От дата</label>
+                        <input type="date" id="archiveFilterDateFrom" style="height:38px; font-size:13px; padding:4px 8px;" onchange="onArchiveDateRangeChange()">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0; flex:1; min-width:135px;">
+                        <label style="font-size:11px; color:#5d6d7e; margin-bottom:3px;">📆 До дата</label>
+                        <input type="date" id="archiveFilterDateTo" style="height:38px; font-size:13px; padding:4px 8px;" onchange="onArchiveDateRangeChange()">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0; flex:1.3; min-width:175px;">
+                        <label style="font-size:11px; color:#5d6d7e; margin-bottom:3px;">🔃 Сортиране</label>
+                        <select id="archiveSortSelect" style="height:38px; font-size:13px; padding:4px 8px;" onchange="onArchiveSortSelectChange()">
+                            <option value="date_desc">📅 Дата (Най-новите първо ↓)</option>
+                            <option value="date_asc">📅 Дата (От началото към края ↑)</option>
+                            <option value="id_desc">🔢 № / ID (От края към началото ↓)</option>
+                            <option value="id_asc">🔢 № / ID (От началото към края ↑)</option>
+                            <option value="user_asc">👤 Служител / Водач (А ➔ Я ↑)</option>
+                            <option value="extra_desc">📊 КМ / Дневни (Най-високи ↓)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row" style="gap:10px;">
+                    <div class="form-group" id="archiveFilterCarWrap" style="margin-bottom:0; flex:1; min-width:155px;">
+                        <label style="font-size:11px; color:#5d6d7e; margin-bottom:3px;">🚘 Автомобил</label>
+                        <select id="archiveFilterCar" style="height:38px; font-size:13px; padding:4px 8px;" onchange="renderActiveArchiveView()">
+                            <option value="ALL">-- Всички автомобили --</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="archiveFilterPrefixWrap" style="margin-bottom:0; flex:1; min-width:155px; display:none;">
+                        <label style="font-size:11px; color:#5d6d7e; margin-bottom:3px;">🏢 Фирма / Серия</label>
+                        <select id="archiveFilterPrefix" style="height:38px; font-size:13px; padding:4px 8px;" onchange="renderActiveArchiveView()">
+                            <option value="ALL">-- Всички серии --</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0; flex:1.2; min-width:165px;">
+                        <label style="font-size:11px; color:#5d6d7e; margin-bottom:3px;">👤 Служител / Водач</label>
+                        <select id="archiveFilterUser" style="height:38px; font-size:13px; padding:4px 8px;" onchange="renderActiveArchiveView()">
+                            <option value="ALL">-- Всички служители --</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0; flex:1.5; min-width:190px;">
+                        <label style="font-size:11px; color:#5d6d7e; margin-bottom:3px;">🔍 Търсене (номер, име, обект, маршрут)</label>
+                        <div style="display:flex; gap:5px;">
+                            <input type="text" id="archiveSearchInput" style="height:38px; font-size:13px; padding:4px 8px;" placeholder="Търси..." oninput="renderActiveArchiveView()">
+                            <button type="button" class="btn-sec" style="height:38px; padding:0 10px; background:#7f8c8d; white-space:nowrap;" onclick="resetArchiveFilters()" title="Изчисти всички филтри">✖ Изчисти</button>
+                        </div>
+                    </div>
+                </div>
             </div>
+
+            <!-- БУТОНИ ЗА ДЕЙСТВИЯ И БЪРЗО МАРКИРАНЕ -->
+            <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; align-items:center;">
+                <button class="btn-sec" onclick="refreshCurrentArchiveView()">🔄 Опресни Архива</button>
+                <button class="btn-sec" style="background:#2980b9;" onclick="selectAllFilteredArchive(true)">☑️ Маркирай всички показани</button>
+                <button class="btn-sec" style="background:#7f8c8d;" onclick="selectAllFilteredArchive(false)">⬜ Размаркирай</button>
+                <button class="btn-main" style="margin:0; height:34px; font-size:12px; padding:0 16px; width:auto;" onclick="printSelectedArchive()">🖨️ ПРИНТИРАЙ ИЗБРАНИТЕ</button>
+            </div>
+
+            <!-- ОБОБЩЕНА ИНФОРМАЦИОННА ЛЕНТА (ПОКАЗАНИ / ИЗБРАНИ / КМ / EUR) -->
+            <div id="archiveSummaryBar" class="archive-summary-bar"></div>
             
             <div id="archiveError" style="color:var(--danger); font-size:13px; font-weight:bold; display:none; margin-bottom:10px;"></div>
             
             <!-- Таблица за Пътни Листове -->
-            <div class="archive-table-container" id="archiveContainerTrip">
-                <table class="archive-table" style="width:100%; white-space:nowrap;">
+            <div class="archive-table-container" id="archiveContainerTrip" style="max-height:460px;">
+                <table class="archive-table" style="width:100%;">
                     <thead><tr>
-                        <th style="width:30px;"><input type="checkbox" class="chk-box" onclick="toggleAllArchive(this, 'trip')"></th>
-                        <th>ID Документ</th><th>Дата</th><th>Водач</th><th>Автомобил</th><th>Маршрут</th><th>Изминати КМ</th><th>Действие</th>
+                        <th style="width:30px;"><input type="checkbox" class="chk-box" id="chkAllTripHeader" onclick="toggleAllArchive(this, 'trip')"></th>
+                        <th class="sortable-th" onclick="toggleArchiveSortColumn('id')">ID Документ <span id="arcSortTrip_id"></span></th>
+                        <th class="sortable-th" onclick="toggleArchiveSortColumn('date')">Дата <span id="arcSortTrip_date">▼</span></th>
+                        <th class="sortable-th" onclick="toggleArchiveSortColumn('user')">Водач <span id="arcSortTrip_user"></span></th>
+                        <th class="sortable-th" onclick="toggleArchiveSortColumn('car')">Автомобил <span id="arcSortTrip_car"></span></th>
+                        <th>Маршрут и Цел</th>
+                        <th class="sortable-th" onclick="toggleArchiveSortColumn('extra')">КМ / Гориво <span id="arcSortTrip_extra"></span></th>
+                        <th>Действие</th>
                     </tr></thead>
                     <tbody id="logsTable"></tbody>
                 </table>
             </div>
 
-            <!-- Таблица за Заповеди (С ДОБАВЕНА КОЛОНА ДНЕВНИ ПАРИ) -->
-            <div class="archive-table-container" id="archiveContainerOrder" style="display:none;">
-                <table class="archive-table" style="width:100%; white-space:nowrap;">
+            <!-- Таблица за Заповеди (С ПОВЕЧЕ ИНФОРМАЦИЯ: ИМЕ, ЧАСОВЕ, ЗАДАЧА, ДНЕВНИ) -->
+            <div class="archive-table-container" id="archiveContainerOrder" style="display:none; max-height:460px;">
+                <table class="archive-table" style="width:100%;">
                     <thead><tr>
-                        <th style="width:30px;"><input type="checkbox" class="chk-box" onclick="toggleAllArchive(this, 'order')"></th>
-                        <th>№ Заповед</th><th>Дата</th><th>Служител</th><th>Дестинация</th><th>Дневни пари</th><th>Действие</th>
+                        <th style="width:30px;"><input type="checkbox" class="chk-box" id="chkAllOrderHeader" onclick="toggleAllArchive(this, 'order')"></th>
+                        <th class="sortable-th" onclick="toggleArchiveSortColumn('id')">№ Заповед <span id="arcSortOrder_id"></span></th>
+                        <th class="sortable-th" onclick="toggleArchiveSortColumn('date')">Дата и Часове <span id="arcSortOrder_date">▼</span></th>
+                        <th class="sortable-th" onclick="toggleArchiveSortColumn('user')">Служител <span id="arcSortOrder_user"></span></th>
+                        <th>Дестинация и Задача</th>
+                        <th class="sortable-th" onclick="toggleArchiveSortColumn('extra')">Дневни <span id="arcSortOrder_extra"></span></th>
+                        <th>Действие</th>
                     </tr></thead>
                     <tbody id="ordersArchiveTable"></tbody>
                 </table>
@@ -977,7 +1167,7 @@
     </section>
 </main>
 <script>
-    const APP_VERSION = "6.4";
+    const APP_VERSION = "6.5";
     const API_URL = "https://script.google.com/macros/s/AKfycbz5sjJj2TCIDsnYyB2kzy2WltwLE1eAL5jKAG62EB4GKYRRpTjlQd3vSvYWIGcG6EDa/exec";
 
     // --- ДИНАМИЧНИ ФИРМЕНИ НАСТРОЙКИ (ЗАРЕЖДАТ СЕ ОТ ЛИСТ 'Фирмени_Настройки' СЛЕД ВХОД) ---
@@ -1954,14 +2144,21 @@
         document.getElementById('btnArchTrip').classList.remove('active');
         document.getElementById('btnArchOrder').classList.remove('active');
         
+        const carWrap = document.getElementById('archiveFilterCarWrap');
+        const prefWrap = document.getElementById('archiveFilterPrefixWrap');
+
         if(type === 'trip') {
             document.getElementById('btnArchTrip').classList.add('active');
             document.getElementById('archiveContainerTrip').style.display = 'block';
             document.getElementById('archiveContainerOrder').style.display = 'none';
+            if (carWrap) carWrap.style.display = 'block';
+            if (prefWrap) prefWrap.style.display = 'none';
         } else {
             document.getElementById('btnArchOrder').classList.add('active');
             document.getElementById('archiveContainerTrip').style.display = 'none';
             document.getElementById('archiveContainerOrder').style.display = 'block';
+            if (carWrap) carWrap.style.display = 'none';
+            if (prefWrap) prefWrap.style.display = 'block';
         }
         await loadArchiveByType(type, true);
     }
@@ -2005,16 +2202,320 @@
         document.getElementById('carsTable').innerHTML = html;
     }
     
+    // --- ФИЛТРИРАНЕ, СОРТИРАНЕ И ОБОБЩЕНИЕ НА АРХИВА (ПЪТНИ ЛИСТОВЕ И ЗАПОВЕДИ) ---
+    let archiveSortField = 'date';
+    let archiveSortAsc = false;
+    const BG_MONTH_NAMES = ["Януари", "Февруари", "Март", "Април", "Май", "Юни", "Юли", "Август", "Септември", "Октомври", "Ноември", "Декември"];
+
+    function getMonthKeyFromDate(dateStr) {
+        const iso = normalizeDateToISO(dateStr);
+        return (iso && iso.length >= 7) ? iso.substring(0, 7) : "";
+    }
+
+    function formatMonthKeyBG(ymKey) {
+        if (!ymKey || ymKey.indexOf('-') === -1) return ymKey;
+        const parts = ymKey.split('-');
+        const mIdx = parseInt(parts[1], 10) - 1;
+        const mName = (mIdx >= 0 && mIdx < 12) ? BG_MONTH_NAMES[mIdx] : parts[1];
+        return `${mName} ${parts[0]}`;
+    }
+
+    function onArchiveMonthChange() {
+        const mVal = document.getElementById('archiveFilterMonth').value;
+        if (mVal !== 'ALL') {
+            const df = document.getElementById('archiveFilterDateFrom');
+            const dt = document.getElementById('archiveFilterDateTo');
+            if (df) df.value = '';
+            if (dt) dt.value = '';
+        }
+        renderActiveArchiveView();
+    }
+
+    function onArchiveDateRangeChange() {
+        const df = document.getElementById('archiveFilterDateFrom').value;
+        const dt = document.getElementById('archiveFilterDateTo').value;
+        if (df || dt) {
+            const mSel = document.getElementById('archiveFilterMonth');
+            if (mSel) mSel.value = 'ALL';
+        }
+        renderActiveArchiveView();
+    }
+
+    function onArchiveSortSelectChange() {
+        const val = document.getElementById('archiveSortSelect').value;
+        const parts = val.split('_');
+        archiveSortField = parts[0] || 'date';
+        archiveSortAsc = (parts[1] === 'asc');
+        renderActiveArchiveView();
+    }
+
+    function toggleArchiveSortColumn(field) {
+        if (archiveSortField === field) {
+            archiveSortAsc = !archiveSortAsc;
+        } else {
+            archiveSortField = field;
+            archiveSortAsc = (field === 'user' || field === 'car');
+        }
+        const sel = document.getElementById('archiveSortSelect');
+        const key = `${archiveSortField}_${archiveSortAsc ? 'asc' : 'desc'}`;
+        if (sel && Array.from(sel.options).some(o => o.value === key)) {
+            sel.value = key;
+        }
+        renderActiveArchiveView();
+    }
+
+    function updateArchiveSortIcons() {
+        const tripCols = ['id', 'date', 'user', 'car', 'extra'];
+        tripCols.forEach(c => {
+            const el = document.getElementById('arcSortTrip_' + c);
+            if (!el) return;
+            if (archiveSortField === c) {
+                el.innerText = archiveSortAsc ? '▲' : '▼';
+                el.style.color = 'var(--primary-dark)';
+            } else {
+                el.innerText = '↕';
+                el.style.color = '#bdc3c7';
+            }
+        });
+        const orderCols = ['id', 'date', 'user', 'extra'];
+        orderCols.forEach(c => {
+            const el = document.getElementById('arcSortOrder_' + c);
+            if (!el) return;
+            if (archiveSortField === c) {
+                el.innerText = archiveSortAsc ? '▲' : '▼';
+                el.style.color = 'var(--primary-dark)';
+            } else {
+                el.innerText = '↕';
+                el.style.color = '#bdc3c7';
+            }
+        });
+    }
+
+    function resetArchiveFilters() {
+        const mSel = document.getElementById('archiveFilterMonth');
+        const df = document.getElementById('archiveFilterDateFrom');
+        const dt = document.getElementById('archiveFilterDateTo');
+        const carSel = document.getElementById('archiveFilterCar');
+        const prefSel = document.getElementById('archiveFilterPrefix');
+        const usrSel = document.getElementById('archiveFilterUser');
+        const searchIn = document.getElementById('archiveSearchInput');
+        const sortSel = document.getElementById('archiveSortSelect');
+        if (mSel) mSel.value = 'ALL';
+        if (df) df.value = '';
+        if (dt) dt.value = '';
+        if (carSel) carSel.value = 'ALL';
+        if (prefSel) prefSel.value = 'ALL';
+        if (usrSel) usrSel.value = 'ALL';
+        if (searchIn) searchIn.value = '';
+        archiveSortField = 'date';
+        archiveSortAsc = false;
+        if (sortSel) sortSel.value = 'date_desc';
+        renderActiveArchiveView();
+    }
+
+    function renderActiveArchiveView() {
+        if (activeArchive === 'trip') {
+            renderLogsArchive(allLogs);
+        } else {
+            renderOrdersArchive();
+        }
+    }
+
+    function populateArchiveFilterOptions(type, baseRows) {
+        const mSel = document.getElementById('archiveFilterMonth');
+        const usrSel = document.getElementById('archiveFilterUser');
+        const carSel = document.getElementById('archiveFilterCar');
+        const prefSel = document.getElementById('archiveFilterPrefix');
+
+        if (mSel) {
+            const prevM = mSel.value || 'ALL';
+            const monthCounts = {};
+            baseRows.forEach(r => {
+                const mk = getMonthKeyFromDate(r[1]);
+                if (mk) monthCounts[mk] = (monthCounts[mk] || 0) + 1;
+            });
+            const sortedMonths = Object.keys(monthCounts).sort().reverse();
+            mSel.innerHTML = `<option value="ALL">-- Всички месеци (${baseRows.length}) --</option>`;
+            sortedMonths.forEach(mk => {
+                mSel.appendChild(new Option(`${formatMonthKeyBG(mk)} (${monthCounts[mk]} бр.)`, mk));
+            });
+            mSel.value = (prevM === 'ALL' || monthCounts[prevM]) ? prevM : 'ALL';
+        }
+
+        if (usrSel) {
+            const prevU = usrSel.value || 'ALL';
+            const usersMap = {};
+            baseRows.forEach(r => {
+                const u = String(r[2] || "").trim();
+                if (u) usersMap[u.toLowerCase()] = u;
+            });
+            const sortedUsers = Object.values(usersMap).sort((a, b) => getUserFullName(a).localeCompare(getUserFullName(b), 'bg'));
+            usrSel.innerHTML = `<option value="ALL">-- Всички служители (${sortedUsers.length}) --</option>`;
+            sortedUsers.forEach(u => {
+                const fn = resolveEmployeeCompanyAndCleanName(getUserFullName(u)).cleanName;
+                const lbl = (fn && fn.toLowerCase() !== u.toLowerCase()) ? `${fn} (${u})` : u;
+                usrSel.appendChild(new Option(lbl, u.toLowerCase()));
+            });
+            usrSel.value = (prevU === 'ALL' || usersMap[prevU]) ? prevU : 'ALL';
+        }
+
+        if (type === 'trip' && carSel) {
+            const prevC = carSel.value || 'ALL';
+            const carsSet = new Set();
+            baseRows.forEach(r => { if (r[3]) carsSet.add(String(r[3]).trim()); });
+            const sortedCars = Array.from(carsSet).sort();
+            carSel.innerHTML = `<option value="ALL">-- Всички автомобили (${sortedCars.length}) --</option>`;
+            sortedCars.forEach(reg => {
+                const carObj = localCars.find(c => c.reg === reg);
+                const lbl = carObj ? `${reg} (${carObj.model})` : reg;
+                carSel.appendChild(new Option(lbl, reg));
+            });
+            carSel.value = (prevC === 'ALL' || carsSet.has(prevC)) ? prevC : 'ALL';
+        }
+
+        if (type === 'order' && prefSel) {
+            const prevP = prefSel.value || 'ALL';
+            const prefCounts = {};
+            baseRows.forEach(r => {
+                const numStr = String(r[0] || "").trim();
+                const pfx = numStr.indexOf('-') !== -1 ? numStr.split('-')[0] : numStr;
+                if (pfx) prefCounts[pfx] = (prefCounts[pfx] || 0) + 1;
+            });
+            const sortedPrefs = Object.keys(prefCounts).sort();
+            prefSel.innerHTML = `<option value="ALL">-- Всички серии (${baseRows.length}) --</option>`;
+            sortedPrefs.forEach(p => {
+                prefSel.appendChild(new Option(`${p} (${prefCounts[p]} бр.)`, p));
+            });
+            prefSel.value = (prevP === 'ALL' || prefCounts[prevP]) ? prevP : 'ALL';
+        }
+    }
+
+    function updateArchiveSummaryBar() {
+        const bar = document.getElementById('archiveSummaryBar');
+        if (!bar) return;
+
+        if (activeArchive === 'trip') {
+            const allCbs = Array.from(document.querySelectorAll('.arc-trip-checkbox'));
+            const selCbs = allCbs.filter(cb => cb.checked);
+            let totalKm = 0, selKm = 0;
+            allCbs.forEach(cb => {
+                const km = parseFloat(cb.dataset.metric || "0") || 0;
+                totalKm += km;
+                if (cb.checked) selKm += km;
+            });
+            bar.innerHTML = `
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <span class="archive-stat-pill">📄 Показани: ${allCbs.length} бр.</span>
+                    <span class="archive-stat-pill">🛣️ Общо КМ: ${totalKm} км</span>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <span class="archive-stat-pill selected-pill">☑️ Избрани за печат: ${selCbs.length} бр. (${selKm} км)</span>
+                </div>`;
+        } else {
+            const allCbs = Array.from(document.querySelectorAll('.arc-ord-checkbox'));
+            const selCbs = allCbs.filter(cb => cb.checked);
+            let totalEur = 0, selEur = 0;
+            allCbs.forEach(cb => {
+                const eur = parseFloat(cb.dataset.metric || "0") || 0;
+                totalEur += eur;
+                if (cb.checked) selEur += eur;
+            });
+            bar.innerHTML = `
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <span class="archive-stat-pill">📄 Показани: ${allCbs.length} бр.</span>
+                    <span class="archive-stat-pill">💶 Общо дневни: ${totalEur.toFixed(2)} EUR</span>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <span class="archive-stat-pill selected-pill">☑️ Избрани за печат: ${selCbs.length} бр. (${selEur.toFixed(2)} EUR)</span>
+                </div>`;
+        }
+    }
+
+    function selectAllFilteredArchive(checkedState) {
+        const className = activeArchive === 'trip' ? '.arc-trip-checkbox' : '.arc-ord-checkbox';
+        document.querySelectorAll(className).forEach(cb => cb.checked = checkedState);
+        const hdr = document.getElementById(activeArchive === 'trip' ? 'chkAllTripHeader' : 'chkAllOrderHeader');
+        if (hdr) hdr.checked = checkedState;
+        updateArchiveSummaryBar();
+    }
+
+    function parseOrderSeqForSort(orderNumStr) {
+        const s = String(orderNumStr || "").trim();
+        const parts = s.split('-');
+        const pfx = parts[0] || "";
+        const num = parseInt(parts[1], 10) || 0;
+        return { pfx, num };
+    }
+
     function renderOrdersArchive() {
+        let baseOrders = (isAdmin ? localOrders : localOrders.filter(o => o[2] && o[2].toLowerCase() === currentUser.toLowerCase())).filter(o => o && o[0]);
+        populateArchiveFilterOptions('order', baseOrders);
+        updateArchiveSortIcons();
+
+        const mVal = document.getElementById('archiveFilterMonth') ? document.getElementById('archiveFilterMonth').value : 'ALL';
+        const dFrom = document.getElementById('archiveFilterDateFrom') ? document.getElementById('archiveFilterDateFrom').value : '';
+        const dTo = document.getElementById('archiveFilterDateTo') ? document.getElementById('archiveFilterDateTo').value : '';
+        const pfxVal = document.getElementById('archiveFilterPrefix') ? document.getElementById('archiveFilterPrefix').value : 'ALL';
+        const usrVal = document.getElementById('archiveFilterUser') ? document.getElementById('archiveFilterUser').value : 'ALL';
+        const qVal = document.getElementById('archiveSearchInput') ? document.getElementById('archiveSearchInput').value.trim().toLowerCase() : '';
+
+        let filtered = baseOrders.filter(o => {
+            const iso = normalizeDateToISO(o[1]);
+            if (mVal !== 'ALL' && getMonthKeyFromDate(o[1]) !== mVal) return false;
+            if (dFrom && iso && iso < dFrom) return false;
+            if (dTo && iso && iso > dTo) return false;
+            if (pfxVal !== 'ALL') {
+                const numStr = String(o[0] || "").trim();
+                const p = numStr.indexOf('-') !== -1 ? numStr.split('-')[0] : numStr;
+                if (p !== pfxVal) return false;
+            }
+            if (usrVal !== 'ALL' && String(o[2] || "").trim().toLowerCase() !== usrVal) return false;
+            if (qVal) {
+                const fullName = getUserFullName(o[2]);
+                const hay = `${o[0]} ${normalizeDateToBG(o[1])} ${o[2]} ${fullName} ${o[3]} ${o[6]} ${o[7]} ${o[10]}`.toLowerCase();
+                if (!hay.includes(qVal)) return false;
+            }
+            return true;
+        });
+
+        filtered.sort((a, b) => {
+            let cmp = 0;
+            if (archiveSortField === 'date') {
+                cmp = normalizeDateToISO(a[1]).localeCompare(normalizeDateToISO(b[1]));
+                if (cmp === 0) {
+                    const sa = parseOrderSeqForSort(a[0]), sb = parseOrderSeqForSort(b[0]);
+                    cmp = sa.pfx.localeCompare(sb.pfx) || (sa.num - sb.num);
+                }
+            } else if (archiveSortField === 'id') {
+                const sa = parseOrderSeqForSort(a[0]), sb = parseOrderSeqForSort(b[0]);
+                cmp = sa.pfx.localeCompare(sb.pfx) || (sa.num - sb.num);
+            } else if (archiveSortField === 'user') {
+                cmp = getUserFullName(a[2]).localeCompare(getUserFullName(b[2]), 'bg');
+                if (cmp === 0) cmp = normalizeDateToISO(a[1]).localeCompare(normalizeDateToISO(b[1]));
+            } else if (archiveSortField === 'extra') {
+                cmp = (parseFloat(a[10] || 22) || 0) - (parseFloat(b[10] || 22) || 0);
+                if (cmp === 0) cmp = normalizeDateToISO(a[1]).localeCompare(normalizeDateToISO(b[1]));
+            }
+            return archiveSortAsc ? cmp : -cmp;
+        });
+
         let html = '';
-        let displayOrders = isAdmin ? localOrders : localOrders.filter(o => o[2] && o[2].toLowerCase() === currentUser.toLowerCase());
-        displayOrders.slice().reverse().forEach((o, index) => {
-            if(o[0]) {
+        if (filtered.length === 0) {
+            html = `<tr><td colspan="7" style="text-align:center; color:#7f8c8d; padding:18px;">Няма намерени заповеди за избрания период и филтри.</td></tr>`;
+        } else {
+            filtered.forEach((o, index) => {
                 let num = o[0], date = normalizeDateToBG(o[1]), emp = o[2], dest = o[3] || "Неопределена";
-                let allowanceVal = parseFloat(o[10] || 22).toFixed(2) + " EUR";
+                let allowanceNum = parseFloat(o[10] || 22) || 0;
+                let allowanceVal = allowanceNum.toFixed(2) + " EUR";
+                let fullEmpName = resolveEmployeeCompanyAndCleanName(getUserFullName(emp)).cleanName;
+                let timeStartShort = String(o[4] || "").match(/\(([^)]+)\)/);
+                let timeEndShort = String(o[5] || "").match(/\(([^)]+)\)/);
+                let timeRangeStr = (timeStartShort && timeEndShort) ? `${timeStartShort[1]} – ${timeEndShort[1]} ч.` : "";
+                let taskRaw = String(o[6] || "").trim();
+                let taskPreview = taskRaw.length > 75 ? taskRaw.substring(0, 75) + "…" : taskRaw;
+
                 let isOwner = emp && emp.toLowerCase() === currentUser.toLowerCase();
-                
-                let canDelete = isAdmin; 
+                let canDelete = isAdmin;
                 if (!isAdmin && isOwner) {
                     const prefix = num.split('-')[0];
                     const seq = parseInt(num.split('-')[1]);
@@ -2022,66 +2523,151 @@
                         let otherNum = String(other[0]);
                         return otherNum.startsWith(prefix + "-") && parseInt(otherNum.split('-')[1]) > seq;
                     });
-                    
                     let userOrders = localOrders.filter(x => x[2] && x[2].toLowerCase() === currentUser.toLowerCase());
                     let isLastForUser = userOrders.length > 0 && userOrders[userOrders.length - 1][0] === num;
-                    
                     if (!hasNewer && isLastForUser) canDelete = true;
                 }
-                
+
                 let oJson = JSON.stringify(o).replace(/'/g, "&#39;").replace(/"/g, "&quot;");
                 let editBtn = isAdmin ? `<button class="btn-sec" style="background:#f39c12; padding:4px 8px; margin-right:5px; border:none;" onclick="editOrderFull('${num}'); event.stopPropagation();" title="Редактирай всички данни">✏️</button>` : '';
-                
-                let delBtn = canDelete 
-                    ? `<button class="btn-del" onclick="deleteRecord('Пътни_Листове_База_Заповеди', '${num}'); event.stopPropagation();" title="Изтрий">🗑️</button>` 
+                let delBtn = canDelete
+                    ? `<button class="btn-del" onclick="deleteRecord('Пътни_Листове_База_Заповеди', '${num}'); event.stopPropagation();" title="Изтрий">🗑️</button>`
                     : `<span style="font-size:16px; cursor:not-allowed;" title="Заключено: Има издадена по-нова заповед или това не е последният ви документ!">🔒</span>`;
-                
+
                 html += `<tr onclick="toggleRowCheckbox('chk_ord_${index}')">
-                    <td onclick="event.stopPropagation()"><input type="checkbox" class="chk-box arc-ord-checkbox" id="chk_ord_${index}" value='${oJson}'></td>
-                    <td><strong>${num}</strong></td><td>${date}</td><td>${emp}</td><td>${dest}</td>
-                    <td style="color:var(--primary-dark); font-weight:bold;">${allowanceVal}</td>
+                    <td onclick="event.stopPropagation()"><input type="checkbox" class="chk-box arc-ord-checkbox" id="chk_ord_${index}" data-metric="${allowanceNum}" value='${oJson}' onchange="updateArchiveSummaryBar()"></td>
+                    <td><strong>${num}</strong></td>
+                    <td>
+                        <div><strong>${date}</strong></div>
+                        ${timeRangeStr ? `<div class="archive-subtext">🕒 ${timeRangeStr}</div>` : ''}
+                    </td>
+                    <td>
+                        <div><strong>${fullEmpName}</strong></div>
+                        <div class="archive-subtext">${emp}</div>
+                    </td>
+                    <td class="archive-cell-wrap" title="${taskRaw.replace(/"/g, '&quot;')}">
+                        <div><strong>${dest}</strong></div>
+                        ${taskPreview ? `<div class="archive-subtext">📋 ${taskPreview}</div>` : ''}
+                    </td>
+                    <td style="color:var(--primary-dark); font-weight:bold; white-space:nowrap;">${allowanceVal}</td>
                     <td onclick="event.stopPropagation()"><div style="display:flex; align-items:center;">${editBtn}${delBtn}</div></td>
                 </tr>`;
-            }
-        });
+            });
+        }
+
         document.getElementById('ordersArchiveTable').innerHTML = html;
+        const hdr = document.getElementById('chkAllOrderHeader');
+        if (hdr) hdr.checked = false;
+        updateArchiveSummaryBar();
     }
 
     function renderLogsArchive(logsArray) {
+        let baseLogs = (isAdmin ? logsArray : logsArray.filter(l => l[2] && l[2].toLowerCase() === currentUser.toLowerCase())).filter(l => l && l[0]);
+        populateArchiveFilterOptions('trip', baseLogs);
+        updateArchiveSortIcons();
+
+        const mVal = document.getElementById('archiveFilterMonth') ? document.getElementById('archiveFilterMonth').value : 'ALL';
+        const dFrom = document.getElementById('archiveFilterDateFrom') ? document.getElementById('archiveFilterDateFrom').value : '';
+        const dTo = document.getElementById('archiveFilterDateTo') ? document.getElementById('archiveFilterDateTo').value : '';
+        const carVal = document.getElementById('archiveFilterCar') ? document.getElementById('archiveFilterCar').value : 'ALL';
+        const usrVal = document.getElementById('archiveFilterUser') ? document.getElementById('archiveFilterUser').value : 'ALL';
+        const qVal = document.getElementById('archiveSearchInput') ? document.getElementById('archiveSearchInput').value.trim().toLowerCase() : '';
+
+        let filtered = baseLogs.filter(log => {
+            const iso = normalizeDateToISO(log[1]);
+            if (mVal !== 'ALL' && getMonthKeyFromDate(log[1]) !== mVal) return false;
+            if (dFrom && iso && iso < dFrom) return false;
+            if (dTo && iso && iso > dTo) return false;
+            if (carVal !== 'ALL' && String(log[3] || "").trim() !== carVal) return false;
+            if (usrVal !== 'ALL' && String(log[2] || "").trim().toLowerCase() !== usrVal) return false;
+            if (qVal) {
+                const fullName = getUserFullName(log[2]);
+                const hay = `${log[0]} ${normalizeDateToBG(log[1])} ${log[2]} ${fullName} ${log[3]} ${log[4]} ${log[5]} ${log[6]}`.toLowerCase();
+                if (!hay.includes(qVal)) return false;
+            }
+            return true;
+        });
+
+        filtered.sort((a, b) => {
+            let cmp = 0;
+            if (archiveSortField === 'date') {
+                cmp = normalizeDateToISO(a[1]).localeCompare(normalizeDateToISO(b[1]));
+                if (cmp === 0) cmp = (parseInt(a[8], 10) || 0) - (parseInt(b[8], 10) || 0);
+            } else if (archiveSortField === 'id') {
+                cmp = String(a[0] || "").localeCompare(String(b[0] || ""));
+            } else if (archiveSortField === 'user') {
+                cmp = getUserFullName(a[2]).localeCompare(getUserFullName(b[2]), 'bg');
+                if (cmp === 0) cmp = normalizeDateToISO(a[1]).localeCompare(normalizeDateToISO(b[1]));
+            } else if (archiveSortField === 'car') {
+                cmp = String(a[3] || "").localeCompare(String(b[3] || ""));
+                if (cmp === 0) cmp = (parseInt(a[8], 10) || 0) - (parseInt(b[8], 10) || 0);
+            } else if (archiveSortField === 'extra') {
+                cmp = (parseFloat(a[9]) || 0) - (parseFloat(b[9]) || 0);
+                if (cmp === 0) cmp = normalizeDateToISO(a[1]).localeCompare(normalizeDateToISO(b[1]));
+            }
+            return archiveSortAsc ? cmp : -cmp;
+        });
+
         let html = '';
-        let displayLogs = isAdmin ? logsArray : logsArray.filter(l => l[2] && l[2].toLowerCase() === currentUser.toLowerCase());
-        displayLogs.slice().reverse().forEach((log, index) => {
-            if(log[0]) {
+        if (filtered.length === 0) {
+            html = `<tr><td colspan="8" style="text-align:center; color:#7f8c8d; padding:18px;">Няма намерени пътни листове за избрания период и филтри.</td></tr>`;
+        } else {
+            filtered.forEach((log, index) => {
                 let dStr = normalizeDateToBG(log[1]);
+                let fullDrvName = resolveEmployeeCompanyAndCleanName(getUserFullName(log[2])).cleanName;
+                let kmTotalNum = parseFloat(log[9]) || 0;
+                let ordTag = (log[4] && String(log[4]).trim() !== "0")
+                    ? `<span class="archive-badge order-link">📝 № ${log[4]}</span>`
+                    : `<span class="archive-badge local-trip">🟢 Локално</span>`;
+                let shortRoute = String(log[6] || "").split('➔').map(s => s.trim().split(',')[0].trim()).filter(Boolean).join(' ➔ ');
+                let fuelInfo = log[11] ? `${log[11]} л/kWh` : '';
+
                 let isOwner = log[2] && log[2].toLowerCase() === currentUser.toLowerCase();
-                
-                let canDelete = isAdmin; 
+                let canDelete = isAdmin;
                 if (!isAdmin && isOwner) {
                     let carReg = log[3];
                     let carLogs = allLogs.filter(l => l[3] === carReg);
                     let isLastForCar = carLogs.length > 0 && carLogs[carLogs.length - 1][0] === log[0];
-                    
                     let userLogs = allLogs.filter(x => x[2] && x[2].toLowerCase() === currentUser.toLowerCase());
                     let isLastForUser = userLogs.length > 0 && userLogs[userLogs.length - 1][0] === log[0];
-                    
                     if (isLastForCar && isLastForUser) canDelete = true;
                 }
-                
+
                 let logJson = JSON.stringify(log).replace(/'/g, "&#39;").replace(/"/g, "&quot;");
                 let editBtn = isAdmin ? `<button class="btn-sec" style="background:#f39c12; padding:4px 8px; margin-right:5px; border:none;" onclick="editTripFull('${log[0]}'); event.stopPropagation();" title="Редактирай всички данни">✏️</button>` : '';
-
-                let delBtn = canDelete 
-                    ? `<button class="btn-del" onclick="deleteRecord('Пътни_Листове_База_Пътни_Листове', '${log[0]}'); event.stopPropagation();" title="Изтрий">🗑️</button>` 
+                let delBtn = canDelete
+                    ? `<button class="btn-del" onclick="deleteRecord('Пътни_Листове_База_Пътни_Листове', '${log[0]}'); event.stopPropagation();" title="Изтрий">🗑️</button>`
                     : `<span style="font-size:16px; cursor:not-allowed;" title="Заключено: Има по-нов лист за автомобила или това не е последният ви документ!">🔒</span>`;
 
                 html += `<tr onclick="toggleRowCheckbox('chk_log_${index}')">
-                    <td onclick="event.stopPropagation()"><input type="checkbox" class="chk-box arc-trip-checkbox" id="chk_log_${index}" value='${logJson}'></td>
-                    <td><strong>${log[0]}</strong></td><td>${dStr}</td><td>${log[2]}</td><td>${log[3]}</td><td>${log[6]}</td><td style="color:var(--success-dark); font-weight:bold;">${log[9]} км</td>
+                    <td onclick="event.stopPropagation()"><input type="checkbox" class="chk-box arc-trip-checkbox" id="chk_log_${index}" data-metric="${kmTotalNum}" value='${logJson}' onchange="updateArchiveSummaryBar()"></td>
+                    <td>
+                        <div><strong>${log[0]}</strong></div>
+                        <div class="archive-subtext">${ordTag}</div>
+                    </td>
+                    <td style="white-space:nowrap;"><strong>${dStr}</strong></td>
+                    <td>
+                        <div><strong>${fullDrvName}</strong></div>
+                        <div class="archive-subtext">${log[2]}</div>
+                    </td>
+                    <td style="white-space:nowrap;"><strong>${log[3]}</strong></td>
+                    <td class="archive-cell-wrap" title="${String(log[6] || '').replace(/"/g, '&quot;')}">
+                        <div>${shortRoute}</div>
+                        ${log[5] ? `<div class="archive-subtext">🎯 ${log[5]}</div>` : ''}
+                    </td>
+                    <td style="white-space:nowrap;">
+                        <div style="color:var(--success-dark); font-weight:bold;">${kmTotalNum} км</div>
+                        <div class="archive-subtext">${log[7]} ➔ ${log[8]}${fuelInfo ? ' | ' + fuelInfo : ''}</div>
+                    </td>
                     <td onclick="event.stopPropagation()"><div style="display:flex; align-items:center;">${editBtn}${delBtn}</div></td>
                 </tr>`;
-            }
-        });
+            });
+        }
+
         document.getElementById('logsTable').innerHTML = html;
+        const hdr = document.getElementById('chkAllTripHeader');
+        if (hdr) hdr.checked = false;
+        updateArchiveSummaryBar();
     }
 
     function populateTripSelects() {
@@ -2903,10 +3489,17 @@
         }
     }
 
-    function toggleRowCheckbox(id) { const cb = document.getElementById(id); if(cb) cb.checked = !cb.checked; }
+    function toggleRowCheckbox(id) {
+        const cb = document.getElementById(id);
+        if(cb) {
+            cb.checked = !cb.checked;
+            updateArchiveSummaryBar();
+        }
+    }
     function toggleAllArchive(source, type) { 
         const className = type === 'trip' ? '.arc-trip-checkbox' : '.arc-ord-checkbox';
         document.querySelectorAll(className).forEach(cb => cb.checked = source.checked); 
+        updateArchiveSummaryBar();
     }
 
     function printSelectedArchive() {
@@ -6279,3 +6872,5 @@
 </script>
 </body>
 </html>
+index.html
+Показва се „index.html“.
